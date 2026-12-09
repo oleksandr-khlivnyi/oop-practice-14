@@ -1,0 +1,68 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Species {
+protected:
+    string speciesName;
+    string className;
+
+public:
+    Species(string s, string c) {
+        speciesName = s;
+        className = c;
+    }
+
+    void output() {
+        cout << "Species: " << speciesName << endl;
+        cout << "Class: " << className << endl;
+    }
+};
+
+class Flying {
+protected:
+    string flightMethod;
+    int wings;
+    string direction;
+
+public:
+    Flying(string f, int w, string d) {
+        flightMethod = f;
+        wings = w;
+        direction = d;
+    }
+
+    void output() {
+        cout << "Flight method: " << flightMethod << endl;
+        cout << "Wings: " << wings << endl;
+        cout << "Direction: " << direction << endl;
+    }
+};
+
+class FlyingCreature : public Species, public Flying {
+private:
+    string name;
+
+public:
+    FlyingCreature(string n, string s, string c,
+                   string f, int w, string d)
+        : Species(s, c), Flying(f, w, d) {
+        name = n;
+    }
+
+    void output() {
+        cout << "Name: " << name << endl;
+        Species::output();
+        Flying::output();
+    }
+};
+
+int main() {
+    FlyingCreature bird("Eagle", "Golden eagle",
+                        "Birds", "Soaring", 2, "North");
+
+    bird.output();
+
+    return 0;
+}
